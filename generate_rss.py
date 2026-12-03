@@ -1,4 +1,3 @@
-
 import requests
 import re
 import html
@@ -25,7 +24,7 @@ articles = []
 seen = set()
 
 # Pridobivanje podatkov posameznega clanka
-for card in soup.select("article"):
+for card in soup.select(".view-daily-overview article"):
 
     a = card.select_one('h3 a[href^="/novica/"]')
 
@@ -33,6 +32,7 @@ for card in soup.select("article"):
         continue
 
     href = a["href"]
+    article_url = urljoin(BASE_URL, href)
     title = a.get_text(" ", strip=True)
 
     match = re.search(r"/(\d+)/?$", href)
@@ -88,7 +88,7 @@ for card in soup.select("article"):
     articles.append({
         "id": article_id,
         "title": title,
-        "url": urljoin(BASE_URL, href),
+        "url": article_url,
         "image": image,
         "summary": summary,
         "published": published,
